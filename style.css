@@ -1236,3 +1236,77 @@ body {
         font-size: 1.5rem;
     }
 }
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000; /* خلفية سوداء لملء أي فراغات */
+}
+
+.video-slider, .video-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.video-slide {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.video-slide.active {
+    opacity: 1;
+}
+
+.video-slide video {
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover هي اللي بتعمل زوم عشان تملأ الشاشة */
+    /* object-position: center تضمن إن نص الفيديو هو اللي باين */
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* تعتيم بنسبة 40% لظهور الكلام */
+    z-index: 1;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+/* Cursor Animation */
+.cursor {
+    color: var(--accent);
+    animation: blink 0.7s infinite;
+}
+@keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0;} }
+.info-text a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.info-text a:hover {
+    color: var(--accent); /* يتغير للذهبي عند التمرير */
+    transform: translateX(-5px);
+}
+
+.info-icon i {
+    color: #fff; /* لون الأيقونات أبيض ليبرز فوق الألوان الخلفية */
+}

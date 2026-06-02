@@ -53,32 +53,44 @@
     </div>
 </header>
 
-    <!-- Hero Section -->
     <section class="hero-section" id="home">
-        <div class="hero-bg-container">
-            <div class="hero-bg-image"></div>
-            <div class="hero-overlay"></div>
+    <div class="video-slider">
+        <!-- الفيديو الأول -->
+        <div class="video-slide active">
+            <video autoplay muted playsinline preload="metadata">
+                <source src="videos/WhatsApp Video 2026-06-01 at 5.05.45 PM.mp4" type="video/mp4">
+            </video>
         </div>
-        
-        <div class="container hero-inner">
-            <div class="hero-text-content">
-                <h1 class="hero-title animate__animated animate__zoomIn">
-                    نصنع من مساحتك <span class="highlight">لوحة فنية</span> خضراء
-                </h1>
-                <p class="hero-description animate__animated animate__fadeInUp animate__delay-1s">
-                    نحن متخصصون في تصميم وتنسيق الحدائق المنزلية بأحدث طراز، تصميم أحواض الزرع الصناعي، شبكات الضباب، والغرف الزجاجية الفاخرة. استمتع بأعلى جودة وتصاميم هندسية تدمج الطبيعة بالفخامة.
-                </p>
-                <div class="hero-actions animate__animated animate__fadeInUp animate__delay-2s">
-                    <a href="#services" class="main-btn primary">إكتشف خدماتنا <i class="fas fa-leaf"></i></a>
-                    <a href="#contact" class="main-btn secondary">تواصل معنا الآن <i class="fas fa-arrow-left"></i></a>
-                </div>
+        <!-- الفيديو الثاني -->
+        <div class="video-slide">
+            <video muted playsinline preload="metadata">
+                <source src="videos/WhatsApp Video 2026-06-01 at 5.20.35 PM.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- طبقة تعتيم خفيفة فوق الفيديو -->
+    <div class="hero-overlay"></div>
+    
+    <div class="container hero-inner">
+        <div class="hero-text-content">
+            <h1 class="hero-title">
+                <span id="typing-text"></span><span class="cursor">|</span>
+            </h1>
+            <p class="hero-description animate__animated animate__fadeInUp">
+                نحن متخصصون في تصميم وتنسيق الحدائق المنزلية بأحدث طراز، تصميم أحواض الزرع الصناعي، شبكات الضباب، والغرف الزجاجية الفاخرة. استمتع بأعلى جودة وتصاميم هندسية تدمج الطبيعة بالفخامة.
+            </p>
+            <div class="hero-actions animate__animated animate__fadeInUp animate__delay-1s">
+                <a href="#services" class="main-btn primary">إكتشف خدماتنا <i class="fas fa-leaf"></i></a>
+                <a href="#contact" class="main-btn secondary">تواصل معنا الآن <i class="fas fa-arrow-left"></i></a>
             </div>
         </div>
+    </div>
 
-        <div class="scroll-down">
-            <div class="mouse"></div>
-        </div>
-    </section>
+    <div class="scroll-down">
+        <div class="mouse"></div>
+    </div>
+</section>
     <!-- About Us Section -->
     <section class="about-section" id="about">
         <div class="container about-wrapper">
@@ -374,30 +386,51 @@
             <div class="contact-wrapper">
                 <!-- الكارد الأول: معلومات التواصل -->
                 <div class="contact-info-card glass-card reveal-right">
-                    <div class="info-item">
-                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info-text">
-                            <h3>اتصل بنا</h3>
-                            <a href="tel:0500625935">0500625935</a>
-                        </div>
-                    </div>
+    <!-- الاتصال الهاتفي -->
+    <div class="info-item">
+        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="info-text">
+            <h3>اتصل بنا</h3>
+            <a href="tel:0500625935">0500625935</a>
+        </div>
+    </div>
 
-                    <div class="info-item">
-                        <div class="info-icon" style="background: #25d366;"><i class="fab fa-whatsapp"></i></div>
-                        <div class="info-text">
-                            <h3>راسلنا واتساب</h3>
-                            <a href="https://wa.me/966500625935" target="_blank">0500625935</a>
-                        </div>
-                    </div>
+    <!-- الواتساب -->
+    <div class="info-item">
+        <div class="info-icon" style="background: #25d366;"><i class="fab fa-whatsapp"></i></div>
+        <div class="info-text">
+            <h3>راسلنا واتساب</h3>
+            <a href="https://wa.me/966500625935" target="_blank">0500625935</a>
+        </div>
+    </div>
 
-                    <div class="info-item">
-                        <div class="info-icon" style="background: #e63946;"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-text">
-                            <h3>موقعنا</h3>
-                            <p>المملكة العربية السعودية، الرياض</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- إنستقرام -->
+    <div class="info-item">
+        <div class="info-icon" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"><i class="fab fa-instagram"></i></div>
+        <div class="info-text">
+            <h3>إنستقرام</h3>
+            <a href="https://www.instagram.com/maremyy85?igsh=MXdtMmUxdjM2djFp" target="_blank">تابعنا على إنستقرام</a>
+        </div>
+    </div>
+
+    <!-- تيك توك -->
+    <div class="info-item">
+        <div class="info-icon" style="background: #000000;"><i class="fab fa-tiktok"></i></div>
+        <div class="info-text">
+            <h3>تيك توك</h3>
+            <a href="https://www.tiktok.com/@midogebaly?_r=1&_t=ZS-96cNkKHx41A" target="_blank">شاهد أعمالنا على تيك توك</a>
+        </div>
+    </div>
+
+    <!-- الموقع -->
+    <div class="info-item">
+        <div class="info-icon" style="background: #e63946;"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="info-text">
+            <h3>موقعنا</h3>
+            <p>المملكة العربية السعودية، الرياض</p>
+        </div>
+    </div>
+</div>
 
                 <!-- الكارد الثاني: فورم طلب الخدمة -->
                 <div class="contact-form-card glass-card reveal-left">

@@ -1,156 +1,134 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // --- 1. التحكم في قائمة الموبايل (Mobile Menu) ---
+    // --- 1. متغيرات عامة لسرعة الوصول ---
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');
     const toggleIcon = mobileToggle ? mobileToggle.querySelector('i') : null;
     const navLinks = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('section');
+    const headerWrapper = document.querySelector('.header-wrapper');
+    const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .service-card, .portfolio-item');
 
+    // --- 2. التحكم في قائمة الموبايل ---
     if (mobileToggle && navMenu) {
-        // فتح وإغلاق القائمة عند الضغط على التلات شرط
-        mobileToggle.addEventListener('click', (e) => {
+        mobileToggle.onclick = (e) => {
             e.stopPropagation();
             navMenu.classList.toggle('active');
-            
-            // تبديل شكل الأيقونة بين (Bars) و (X)
-            if (navMenu.classList.contains('active')) {
-                toggleIcon.classList.replace('fa-bars-staggered', 'fa-xmark');
-            } else {
-                toggleIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
-            }
-        });
+            toggleIcon.classList.toggle('fa-bars-staggered');
+            toggleIcon.classList.toggle('fa-xmark');
+        };
 
-        // [الحل]: إغلاق المنيو تلقائياً عند الضغط على أي رابط داخلها
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
+            link.onclick = () => {
                 navMenu.classList.remove('active');
-                if (toggleIcon) {
-                    toggleIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
-                }
-            });
-        });
-
-        // إغلاق المنيو عند الضغط في أي مكان خارجها (زيادة تأكيد)
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-                navMenu.classList.remove('active');
-                if (toggleIcon) toggleIcon.classList.replace('fa-xmark', 'fa-bars-staggered');
-            }
+                toggleIcon.className = 'fas fa-bars-staggered';
+            };
         });
     }
 
-    // --- 2. نظام أنيميشن الظهور عند التمرير (Scroll Reveal) ---
-    const reveal = () => {
-        const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .service-card, .portfolio-item');
+    // --- 3. وظيفة التمرير الموحدة (أسرع وأخف) ---
+    const handleScroll = () => {
+        const scrollY = window.pageYOffset;
         const windowHeight = window.innerHeight;
-        const revealPoint = 100; // المسافة اللي بيبدأ عندها الأنيميشن يظهر
 
-        reveals.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-            if (elementTop < windowHeight - revealPoint) {
-                el.classList.add('reveal-visible');
-            }
-        });
-    };
-
-    // تشغيل الأنيميشن عند التمرير وعند تحميل الصفحة
-    window.addEventListener('scroll', reveal);
-    window.addEventListener('load', reveal);
-    reveal(); // نداء أولي لضمان ظهور العناصر الموجودة في بداية الصفحة
-
-    // --- 3. فلترة معرض الأعمال (Portfolio Filter) ---
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const items = document.querySelectorAll('.portfolio-item');
-
-    if (filterBtns.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // تغيير لون الزر النشط
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const filterValue = btn.getAttribute('data-filter');
-                
-                items.forEach(item => {
-                    // نظام الفلترة مع أنيميشن بسيط
-                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                        item.style.display = 'block';
-                        setTimeout(() => {
-                            item.style.opacity = '1';
-                            item.style.transform = 'scale(1)';
-                        }, 10);
-                    } else {
-                        item.style.opacity = '0';
-                        item.style.transform = 'scale(0.8)';
-                        setTimeout(() => {
-                            item.style.display = 'none';
-                        }, 400);
-                    }
-                });
-            });
-        });
-    }
-
-    // --- 4. تحديد السكشن النشط في الناف بار (Active Link on Scroll) ---
-    const sections = document.querySelectorAll('section');
-    
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            // لو المستخدم نزل للسكشن بمسافة 200 بكسل نعتبره اكتف
-            if (window.pageYOffset >= (sectionTop - 200)) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href').includes(current)) {
-                item.classList.add('active');
-            }
-        });
-    });
-
-    // --- 5. تأثير الهيدر عند التمرير (Floating Header) ---
-    const headerWrapper = document.querySelector('.header-wrapper');
-    if (headerWrapper) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+        // أ. تحسين الهيدر
+        if (headerWrapper) {
+            if (scrollY > 50) {
+                headerWrapper.classList.add('scrolled'); // استخدمي كلاس في CSS أفضل من تعديل الـ Style مباشرة
                 headerWrapper.style.padding = '8px 25px';
                 headerWrapper.style.background = 'rgba(255, 255, 255, 0.98)';
-                headerWrapper.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
             } else {
                 headerWrapper.style.padding = '12px 25px';
                 headerWrapper.style.background = 'rgba(255, 255, 255, 0.95)';
-                headerWrapper.style.boxShadow = 'none';
+            }
+        }
+
+        // ب. أنيميشن الظهور (Reveal)
+        reveals.forEach(el => {
+            if (el.getBoundingClientRect().top < windowHeight - 100) {
+                el.classList.add('reveal-visible');
+            }
+        });
+
+        // ج. تحديد الرابط النشط
+        let current = '';
+        sections.forEach(section => {
+            if (scrollY >= (section.offsetTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href').includes(current)) item.classList.add('active');
+        });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // تشغيل أولي
+
+    // --- 4. سلايدر الفيديو الذكي ---
+    const slides = document.querySelectorAll('.video-slide');
+    let currentSlide = 0;
+
+    function playSlide(index) {
+        slides.forEach((slide, i) => {
+            const video = slide.querySelector('video');
+            if (i === index) {
+                slide.classList.add('active');
+                video.muted = true;
+                video.play().catch(() => {});
+                video.onended = () => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    playSlide(currentSlide);
+                };
+            } else {
+                slide.classList.remove('active');
+                video.pause();
             }
         });
     }
-});
-// --- منطق إرسال الفورم للواتساب ---
-    const whatsappForm = document.getElementById('whatsapp-form');
-    if(whatsappForm) {
-        whatsappForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const name = document.getElementById('user-name').value;
-            const phone = document.getElementById('user-phone').value;
-            const service = document.getElementById('service-type').value;
-            const message = document.getElementById('user-msg').value;
-            
-            // صياغة الرسالة
-            const text = `السلام عليكم، أريد طلب خدمة من الإبداع لاندسكيب:%0A%0A` +
-                         `*الاسم:* ${name}%0A` +
-                         `*رقم الجوال:* ${phone}%0A` +
-                         `*نوع الخدمة:* ${service}%0A` +
-                         `*تفاصيل إضافية:* ${message}`;
-            
-            // رابط الواتساب (رقمك: 0500625935)
-            const whatsappUrl = `https://wa.me/966500625935?text=${text}`;
-            
-            // فتح الرابط في نافذة جديدة
-            window.open(whatsappUrl, '_blank');
-        });
+    if (slides.length > 0) playSlide(0);
+
+    // --- 5. أنيميشن الكتابة (Typing) ---
+    const textEl = document.getElementById('typing-text');
+    const textStr = "نصنع من مساحتك لوحة فنية خضراء";
+    let tIdx = 0;
+    function type() {
+        if (textEl && tIdx < textStr.length) {
+            textEl.innerHTML += textStr.charAt(tIdx);
+            tIdx++;
+            setTimeout(type, 70);
+        }
     }
+    setTimeout(type, 300);
+
+    // --- 6. فلترة معرض الأعمال ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => {
+        btn.onclick = () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const val = btn.getAttribute('data-filter');
+            pItems.forEach(item => {
+                const match = val === 'all' || item.getAttribute('data-category') === val;
+                item.style.display = match ? 'block' : 'none';
+                if (match) setTimeout(() => item.style.opacity = '1', 10);
+            });
+        };
+    });
+
+    // --- 7. فورم الواتساب ---
+    const whatsappForm = document.getElementById('whatsapp-form');
+    if (whatsappForm) {
+        whatsappForm.onsubmit = (e) => {
+            e.preventDefault();
+            const n = document.getElementById('user-name').value;
+            const p = document.getElementById('user-phone').value;
+            const s = document.getElementById('service-type').value;
+            const m = document.getElementById('user-msg').value;
+            const msg = `طلب خدمة من الموقع:%0Aالاسم: ${n}%0Aالجوال: ${p}%0Aالخدمة: ${s}%0Aالتفاصيل: ${m}`;
+            window.open(`https://wa.me/966500625935?text=${msg}`, '_blank');
+        };
+    }
+});
