@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // --- 1. متغيرات عامة لسرعة الوصول ---
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');
     const toggleIcon = mobileToggle ? mobileToggle.querySelector('i') : null;
@@ -8,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section');
     const headerWrapper = document.querySelector('.header-wrapper');
     const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .service-card, .portfolio-item');
-
-    // --- 2. التحكم في قائمة الموبايل ---
     if (mobileToggle && navMenu) {
         mobileToggle.onclick = (e) => {
             e.stopPropagation();
@@ -25,16 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
             };
         });
     }
-
-    // --- 3. وظيفة التمرير الموحدة (أسرع وأخف) ---
     const handleScroll = () => {
         const scrollY = window.pageYOffset;
         const windowHeight = window.innerHeight;
-
-        // أ. تحسين الهيدر
         if (headerWrapper) {
             if (scrollY > 50) {
-                headerWrapper.classList.add('scrolled'); // استخدمي كلاس في CSS أفضل من تعديل الـ Style مباشرة
+                headerWrapper.classList.add('scrolled'); 
                 headerWrapper.style.padding = '8px 25px';
                 headerWrapper.style.background = 'rgba(255, 255, 255, 0.98)';
             } else {
@@ -42,15 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 headerWrapper.style.background = 'rgba(255, 255, 255, 0.95)';
             }
         }
-
-        // ب. أنيميشن الظهور (Reveal)
         reveals.forEach(el => {
             if (el.getBoundingClientRect().top < windowHeight - 100) {
                 el.classList.add('reveal-visible');
             }
         });
-
-        // ج. تحديد الرابط النشط
         let current = '';
         sections.forEach(section => {
             if (scrollY >= (section.offsetTop - 200)) {
@@ -64,9 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // تشغيل أولي
-
-    // --- 4. سلايدر الفيديو الذكي ---
+    handleScroll(); 
     const slides = document.querySelectorAll('.video-slide');
     let currentSlide = 0;
 
@@ -88,8 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     if (slides.length > 0) playSlide(0);
-
-    // --- 5. أنيميشن الكتابة (Typing) ---
     const textEl = document.getElementById('typing-text');
     const textStr = "نصنع من مساحتك لوحة فنية خضراء";
     let tIdx = 0;
@@ -101,8 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     setTimeout(type, 300);
-
-    // --- 6. فلترة معرض الأعمال ---
     const filterBtns = document.querySelectorAll('.filter-btn');
     const pItems = document.querySelectorAll('.portfolio-item');
     filterBtns.forEach(btn => {
@@ -117,8 +99,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
     });
-
-    // --- 7. فورم الواتساب ---
     const whatsappForm = document.getElementById('whatsapp-form');
     if (whatsappForm) {
         whatsappForm.onsubmit = (e) => {

@@ -1,7 +1,6 @@
-/* Variables - الألوان الجديدة الجذابة */
 :root {
-    --primary: #1b4332; /* أخضر غابوي فخم */
-    --accent: #ffb703;  /* ذهبي مشرق */
+    --primary: #1b4332; 
+    --accent: #ffb703;  
     --light-green: #40916c;
     --text-white: #ffffff;
     --text-dark: #081c15;
@@ -27,7 +26,6 @@ body {
     padding: 0 25px;
 }
 
-/* Floating Header */
 .main-header {
     position: fixed;
     top: 20px;
@@ -49,7 +47,6 @@ body {
     border: 1px solid rgba(255,255,255,0.3);
 }
 
-/* Logo Design */
 .logo-area {
     display: flex;
     align-items: center;
@@ -82,8 +79,6 @@ body {
     color: var(--light-green);
     font-weight: 700;
 }
-
-/* Nav Bar Styling */
 .nav-list {
     display: flex;
     list-style: none;
@@ -104,15 +99,12 @@ body {
 .nav-item:hover {
     color: var(--light-green);
 }
-
-/* The Active Box Design */
 .nav-item.active {
     border: 2px solid var(--primary);
     background: rgba(27, 67, 50, 0.05);
     color: var(--primary);
 }
 
-/* Call Button */
 .call-btn {
     background: var(--accent);
     color: var(--text-dark);
@@ -132,7 +124,6 @@ body {
     box-shadow: 0 8px 20px rgba(255, 183, 3, 0.4);
 }
 
-/* Hero Section */
 .hero-section {
     height: 100vh;
     display: flex;
@@ -228,7 +219,6 @@ body {
     transform: scale(1.05) translateY(-5px);
 }
 
-/* Mouse Scroll Icon */
 .scroll-down {
     position: absolute;
     bottom: 30px;
@@ -261,8 +251,6 @@ body {
     0% { top: 10px; opacity: 1; }
     100% { top: 30px; opacity: 0; }
 }
-
-/* Mobile Responsiveness & Menu */
 .mobile-toggle {
     display: none;
     font-size: 1.8rem;
@@ -276,7 +264,7 @@ body {
     
     .nav-container {
         position: fixed;
-        top: -120%; /* مخفية تماماً فوق الشاشة */
+        top: -120%; 
         left: 50%;
         transform: translateX(-50%);
         width: 90%;
@@ -289,7 +277,7 @@ body {
     }
 
     .nav-container.active {
-        top: 100px; /* تنزل للمنتصف */
+        top: 100px;
     }
 
     .nav-list {
@@ -321,8 +309,6 @@ body {
     gap: 60px;
     flex-wrap: wrap;
 }
-
-/* Image Side with Animation */
 .about-image-container {
     flex: 1;
     min-width: 400px;
@@ -487,12 +473,9 @@ body {
 .services-section {
     padding: 120px 0;
     position: relative;
-    /* خلفية غير بيضاء - تدرج لوني فخم */
     background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
     overflow: hidden;
 }
-
-/* دوائر ديكور خلفية */
 .services-bg-decor .circle-shape {
     position: absolute;
     border-radius: 50%;
@@ -531,7 +514,6 @@ body {
     z-index: 1;
 }
 
-/* Glassmorphism Card Effect */
 .glass-card {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(15px);
@@ -613,8 +595,6 @@ body {
     content: '✓';
     font-weight: bold;
 }
-
-/* Animations */
 .reveal-up {
     opacity: 0;
     transform: translateY(50px);
@@ -625,23 +605,18 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
-/* --- ضبط ظهور العناصر --- */
 .reveal-up, .reveal-left, .reveal-right, .service-card {
-    opacity: 0 !important; /* مخفي تماماً في البداية */
+    opacity: 0 !important; 
     visibility: hidden;
     transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .reveal-up { transform: translateY(50px); }
-
-/* الكلاس اللي الجافا سكريبت بيضيفه */
 .reveal-visible {
     opacity: 1 !important;
     visibility: visible !important;
     transform: translate(0) !important;
 }
-
-/* --- ضبط الهيدر والمنيو --- */
 .nav-item.active {
     border: 2px solid var(--primary) !important;
     background: rgba(27, 67, 50, 0.05);
@@ -650,10 +625,9 @@ body {
 }
 
 @media (max-width: 992px) {
-    /* إخفاء المنيو تماماً وضمان عدم ظهورها عند التحميل */
     .nav-container {
         position: fixed;
-        top: -1000px; /* بعيد جداً عن الشاشة لفوق */
+        top: -1000px; 
         left: 50%;
         transform: translateX(-50%);
         width: 90%;
@@ -665,10 +639,8 @@ body {
         z-index: 999;
         display: block !important;
     }
-
-    /* لما تفتح المنيو */
     .nav-container.active {
-        top: 90px; /* تنزل لمكانها */
+        top: 90px; 
     }
 
     .nav-list {
@@ -688,7 +660,6 @@ body {
     gap: 30px;
     }
 }
-/* --- Portfolio Header --- */
 .portfolio-header {
     text-align: center;
     margin: 50px;
@@ -699,7 +670,7 @@ body {
 
 .portfolio-header .title {
     font-size: 2.8rem;
-    color: #1b4332 !important; /* أخضر غامق واضح */
+    color: #1b4332 !important; 
     margin: 15px 0;
     font-weight: 900;
 }
@@ -711,13 +682,11 @@ body {
 }
 
 .portfolio-header .description {
-    color: #444 !important; /* رمادي غامق للقراءة */
+    color: #444 !important; 
     max-width: 800px;
     margin: 0 auto;
     line-height: 1.8;
 }
-
-/* --- Grid & Items --- */
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -742,8 +711,6 @@ body {
     height: 100%;
     object-fit: cover;
 }
-
-/* --- Filter Buttons --- */
 .portfolio-filters {
     display: flex;
     justify-content: center;
@@ -771,16 +738,13 @@ body {
 .portfolio-item.hide {
     display: none;
 }
-/* Why Choose Us Styles */
 .why-us-section {
     margin-top: 50px;
     padding: 120px 0;
-    background: #081c15; /* خلفية داكنة فخمة لتبرز الكروت */
+    background: #081c15; 
     position: relative;
     overflow: hidden;
 }
-
-/* إضاءة خلفية دائرية للجمال */
 .why-us-section::after {
     content: '';
     position: absolute;
@@ -812,8 +776,6 @@ body {
     line-height: 1.9;
     margin-bottom: 40px;
 }
-
-/* Stats Styling */
 .stats-grid {
     display: flex;
     gap: 30px;
@@ -827,7 +789,7 @@ body {
     display: block;
     font-size: 2.5rem;
     font-weight: 900;
-    color: var(--accent); /* الذهبي */
+    color: var(--accent); 
     margin-bottom: 5px;
 }
 
@@ -836,8 +798,6 @@ body {
     font-size: 0.9rem;
     opacity: 0.8;
 }
-
-/* Feature Cards Mini */
 .why-us-cards {
     display: grid;
     grid-template-columns: 1fr;
@@ -893,8 +853,6 @@ body {
     font-size: 0.95rem;
     line-height: 1.6;
 }
-
-/* Mobile Responsive */
 @media (max-width: 992px) {
     .why-us-wrapper {
         grid-template-columns: 1fr;
@@ -908,7 +866,6 @@ body {
         text-align: center;
     }
 }
-/* Contact Section Styles */
 .contact-section {
     padding: 100px 0;
     position: relative;
@@ -919,8 +876,8 @@ body {
 .contact-bg-overlay {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(8, 28, 21, 0.8); /* طبقة خضراء داكنة فوق الصورة */
-    backdrop-filter: blur(1px); /* تأثير البلور على الصورة */
+    background: rgba(8, 28, 21, 0.8); 
+    backdrop-filter: blur(1px); 
     z-index: 1;
 }
 
@@ -935,8 +892,6 @@ body {
     gap: 40px;
     margin-top: 50px;
 }
-
-/* Glass Cards */
 .contact-section .glass-card {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -945,8 +900,6 @@ body {
     padding: 40px;
     color: white;
 }
-
-/* Info Card Items */
 .info-item {
     display: flex;
     align-items: center;
@@ -973,8 +926,6 @@ body {
     color: white; 
     text-decoration: none;
 }
-
-/* Form Styles */
 .contact-form-card h3 {
     font-size: 1.8rem;
     margin-bottom: 25px;
@@ -1003,8 +954,6 @@ body {
 }
 
 .input-group select option { background: var(--primary); color: white; }
-
-/* Submit Button (iPhone Style) */
 .submit-btn {
     width: 100%;
     padding: 18px;
@@ -1024,15 +973,13 @@ body {
 
 .submit-btn i {
     font-size: 1.4rem;
-    transform: rotate(-25deg); /* ميلان بسيط لأيقونة الإرسال في ايفون */
+    transform: rotate(-25deg); 
 }
 
 .submit-btn:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(255, 183, 3, 0.4);
 }
-
-/* Footer */
 .main-footer {
     background: #04100c;
     color: rgba(255,255,255,0.5);
@@ -1044,9 +991,8 @@ body {
 @media (max-width: 992px) {
     .contact-wrapper { grid-template-columns: 1fr; }
 }
-/* Footer Styles */
 .footer {
-    background: #04100c; /* أخضر غامق جداً قريب للأسود */
+    background: #04100c; 
     color: #fff;
     padding: 80px 0 0;
     border-top: 3px solid var(--accent);
@@ -1138,8 +1084,6 @@ body {
     color: var(--primary);
     transform: translateY(-5px);
 }
-
-/* Footer Bottom */
 .footer-bottom {
     background: #020806;
     padding: 25px 0;
@@ -1158,8 +1102,6 @@ body {
     text-decoration: none;
     font-weight: bold;
 }
-
-/* Floating Action Buttons */
 .floating-actions {
     position: fixed;
     bottom: 30px;
@@ -1202,8 +1144,6 @@ body {
     70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
     100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
-
-/* Responsive Footer */
 @media (max-width: 992px) {
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1241,7 +1181,7 @@ body {
     height: 100vh;
     width: 100%;
     overflow: hidden;
-    background-color: #000; /* خلفية سوداء لملء أي فراغات */
+    background-color: #000; 
 }
 
 .video-slider, .video-slide {
@@ -1264,8 +1204,6 @@ body {
 .video-slide video {
     width: 100%;
     height: 100%;
-    /* object-fit: cover هي اللي بتعمل زوم عشان تملأ الشاشة */
-    /* object-position: center تضمن إن نص الفيديو هو اللي باين */
     object-fit: cover;
     object-position: center;
 }
@@ -1276,7 +1214,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4); /* تعتيم بنسبة 40% لظهور الكلام */
+    background: rgba(0, 0, 0, 0.4); 
     z-index: 1;
 }
 
@@ -1286,8 +1224,6 @@ body {
     text-align: center;
     color: white;
 }
-
-/* Cursor Animation */
 .cursor {
     color: var(--accent);
     animation: blink 0.7s infinite;
@@ -1301,19 +1237,17 @@ body {
     font-weight: 600;
     transition: 0.3s;
 }
-
 .info-text a:hover {
-    color: var(--accent); /* يتغير للذهبي عند التمرير */
+    color: var(--accent); 
     transform: translateX(-5px);
 }
 
 .info-icon i {
-    color: #fff; /* لون الأيقونات أبيض ليبرز فوق الألوان الخلفية */
+    color: #fff; 
 }
-/* --- ضبط الهيرو بالكامل --- */
 .hero-section {
     position: relative;
-    height: 100vh; /* طول الشاشة بالظبط */
+    height: 100vh; 
     width: 100%;
     overflow: hidden;
     display: flex;
@@ -1328,11 +1262,11 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1; /* الفيديوهات تحت */
+    z-index: 1;
 }
 
 .video-slide {
-    position: absolute; /* أهم سطر عشان الفيديوهات ما تنزلش تحت بعض */
+    position: absolute; 
     top: 0;
     left: 0;
     width: 100%;
@@ -1349,7 +1283,7 @@ body {
 .video-slide video {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* يملأ الشاشة بدون تشويه */
+    object-fit: cover; 
 }
 
 .hero-overlay {
@@ -1358,23 +1292,22 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* تعتيم عشان الكلام يبان */
-    z-index: 3; /* فوق الفيديوهات */
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 3; 
 }
 
 .hero-inner {
     position: relative;
-    z-index: 10; /* أهم سطر عشان الكلام يظهر فوق كل حاجة */
+    z-index: 10; 
     width: 100%;
     text-align: center;
     padding: 0 20px;
 }
 
 .hero-text-content {
-    margin-top: 0; /* سنتر الكلام في النص */
+    margin-top: 0; 
 }
 
-/* ضبط الكلام في الموبايل عشان ما يختفيش */
 @media (max-width: 768px) {
     .hero-title {
         font-size: 1.8rem !important;
